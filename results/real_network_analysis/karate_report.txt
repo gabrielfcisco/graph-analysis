@@ -1,0 +1,30 @@
+================================================================================
+RELATÓRIO DE ANÁLISE - REDE REAL: karate
+================================================================================
+
+INFORMAÇÕES BÁSICAS
+--------------------------------------------------------------------------------
+Nome: karate
+Nós: 34
+Arestas: 78
+Grau médio: 4.59
+
+CLASSIFICAÇÃO TOPOLÓGICA
+--------------------------------------------------------------------------------
+Categoria: Small-World
+
+Justificativa:
+  • Clustering alto (0.571) + caminho curto (2.41) → Small World
+  • Desassortativo (-0.476) → Típico de Scale-Free
+
+TOP 3 VÉRTICES MAIS IMPORTANTES
+--------------------------------------------------------------------------------
+
+1. Nó 0 (Score: 0.4617)
+   - Justificativa: Vértice crucial na rede
+
+2. Nó 33 (Score: 0.4356)
+   - Justificativa: Vértice crucial na rede
+
+3. Nó 32 (Score: 0.3333)
+   - Justificativa: Vértice crucial na rede

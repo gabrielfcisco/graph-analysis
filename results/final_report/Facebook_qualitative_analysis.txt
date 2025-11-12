@@ -1,0 +1,27 @@
+================================================================================
+RELATÓRIO DE ANÁLISE QUALITATIVA
+Rede: Facebook
+================================================================================
+
+1. ANÁLISE DE ROBUSTEZ
+--------------------------------------------------------------------------------
+Topologia: Scale-Free
+Tolerância a falhas: ALTA
+Tolerância a ataques: BAIXA
+
+Avaliação: Robusto a falhas aleatórias mas vulnerável a ataques direcionados. Proteção dos hubs é crítica para manter conectividade.
+Recomendação: Implementar redundância nos hubs principais. Considerar backup de nós de alto grau.
+
+2. ANÁLISE DE DIFUSÃO
+--------------------------------------------------------------------------------
+Velocidade: RÁPIDA
+Alcance: ALTO
+Padrão: HIERÁRQUICA via hubs
+Caminho médio: 3.69
+Diâmetro: 8
+
+3. ANÁLISE DE NAVEGABILIDADE
+--------------------------------------------------------------------------------
+Navegabilidade: MODERADA
+Eficiência de busca: MODERADA
+Estratégia: Hub-based routing. Identificar e rotear via hubs principais. Requer conhecimento da topologia.

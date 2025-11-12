@@ -1,0 +1,98 @@
+
+## 🤖 Instruções de Execução para Agente: Análise de Redes Complexas
+
+**Objetivo:** Realizar análise comparativa entre grafos sintéticos e reais, testar hipóteses e gerar relatório final.
+**Ferramentas Sugeridas:** Python, NetworkX, Matplotlib/Seaborn, Pandas, NumPy.
+
+---
+
+### 📅 Fase 1: Configuração e Definição de Hipóteses (Setup)
+
+**Passo 1.1: Definição das Questões de Pesquisa (Hipóteses)**
+*Ação:* Adote as seguintes 3 hipóteses de trabalho para guiar a análise da Parte 1 (conforme exigido no enunciado):
+1.  **Hipótese A (Clustering vs. Aleatoriedade):** "Em grafos Erdös-Renyi (ER), o Coeficiente de Agrupamento (Clustering Coefficient) local médio decai linearmente conforme o número de vértices aumenta, mantendo a probabilidade de conexão constante?"
+2.  **Hipótese B (Assortatividade em Escala):** "Redes Livres de Escala (Barabasi-Albert - BA) tendem a ser desassortativas (nós de alto grau conectam-se a nós de baixo grau), enquanto redes aleatórias (ER) são neutras?"
+3.  **Hipótese C (Small World Trade-off):** "No modelo Watts-Strogatz (WS), existe uma faixa crítica de probabilidade de reconexão ($p$) onde o caminho médio diminui drasticamente sem sacrificar significativamente o coeficiente de agrupamento?"
+
+**Passo 1.2: Preparação do Ambiente**
+*Ação:* Configurar script Python importando `networkx`. Criar funções modulares para calcular métricas.
+* *Atenção:* Para medidas custosas (ex: *Betweenness Centrality* ou *Average Shortest Path* em grafos > 5000 nós), use amostragem (ex: calcular para 10-20% dos nós) ou algoritmos aproximados.
+
+---
+
+### 🧪 Fase 2: Análise Geral (Grafos Sintéticos)
+
+**Passo 2.1: Geração de Dados (Batch Processing)**
+*Ação:* Gerar datasets de grafos sintéticos variando parâmetros.
+* **Modelos:** Barabasi-Albert (BA), Watts-Strogatz (WS), Erdös-Renyi (ER).
+* **Variabilidade:** Para cada configuração de parâmetros (ex: $N=500, 1000, 2000$), gerar **10 instâncias** com `seeds` diferentes para garantir significância estatística.
+* **Parâmetros a variar:** Tamanho ($N$) e Densidade (via $p$ ou $m$).
+
+**Passo 2.2: Extração de Métricas**
+*Ação:* Para cada grafo gerado, calcular e armazenar em um DataFrame:
+* Grau Médio e Distribuição de Grau.
+* Coeficiente de Agrupamento Global e Médio Local.
+* Caminho Mínimo Médio (Average Shortest Path) e Diâmetro (usar aproximação se lento).
+* Assortatividade.
+
+**Passo 2.3: Validação das Hipóteses (Análise das Questões)**
+*Ação:* Gerar plots e textos conclusivos para as hipóteses da Fase 1.1.
+* *Para Hipótese A:* Plotar `N` (eixo X) vs `Clustering Coeff` (eixo Y) para grafos ER.
+* *Para Hipótese B:* Calcular coeficiente de assortatividade de Pearson para conjuntos BA e ER e comparar as médias.
+* *Para Hipótese C:* Plotar `p` (probabilidade de rewiring no WS) vs `Normalized Path Length` e `Normalized Clustering`.
+
+**Passo 2.4: Plot Geral de Distribuição**
+*Ação:* Criar gráficos de linhas ou boxplots mostrando a evolução das métricas (Eixo Y) em função da quantidade de vértices/arestas (Eixo X) para os três modelos.
+
+---
+
+### 🌍 Fase 3: Comparação com Grafo Real
+
+**Passo 3.1: Seleção e Carga do Grafo**
+*Ação:* Carregar um dataset real (ex: SNAP Stanford, Konect ou Network Repository).
+* *Requisito:* $N \ge 300$. Sugestão: *US Power Grid*, *E-mail network* ou *Collaboration network*.
+* *Processamento:* Garantir que o grafo seja não-direcionado e pegar o maior componente gigante (LCC) para evitar erros de caminho infinito.
+
+**Passo 3.2: Geração dos "Gêmeos Sintéticos"**
+*Ação:* Calcular $N$ (nós) e $\langle k \rangle$ (grau médio) do grafo real.
+* Gerar 1 grafo ER, 1 grafo BA e 1 grafo WS que tenham **exatamente** o mesmo $N$ e o grau médio $\langle k \rangle$ mais próximo possível do grafo real.
+
+**Passo 3.3: Diagnóstico de Topologia (Classificação)**
+*Ação:* Comparar a Distribuição de Grau (Plot Log-Log) do grafo real com os sintéticos.
+* *Pergunta:* A distribuição segue uma lei de potência (reta no log-log)? Se sim $\rightarrow$ Candidato a Livre de Escala (BA).
+* *Pergunta:* O Clustering é alto e o caminho é curto? $\rightarrow$ Candidato a Small World (WS).
+* *Decisão:* Classificar o grafo real como *Scale-Free*, *Small-World* ou *Aleatório* com base na maior semelhança estatística.
+
+**Passo 3.4: Análise de Importância dos Vértices**
+*Ação:* Calcular as 3 seguintes centralidades para o grafo real:
+1.  Degree Centrality (Quem é o "hub"?).
+2.  Betweenness Centrality (Quem controla o fluxo/ponte?).
+3.  Eigenvector ou Closeness Centrality (Quem está bem posicionado?).
+* *Output:* Listar os **Top 3 vértices** (IDs ou Nomes) baseados em uma combinação dessas métricas e explicar o porquê (ex: "O vértice X é crucial pois conecta dois clusters distintos").
+
+---
+
+### 📝 Fase 4: Respostas Qualitativas e Relatório
+
+**Passo 4.1: Análise de Robustez e Navegação**
+Com base nas métricas calculadas na Fase 3, responder:
+* **Robustez à falhas:** O grafo é *Scale-Free*? Se sim, responder: "É robusto a falhas aleatórias (nós periféricos), mas frágil a ataques direcionados (hubs)." Se for *Aleatório*, é homogeneamente robusto.
+* **Difusão de Informação:** O diâmetro é pequeno? O caminho médio é curto? Se sim $\rightarrow$ Difusão é **Fácil/Rápida**.
+* **Preservação de Informação:** O grafo possui estrutura modular (alto clustering)? Se sim, grupos locais tendem a preservar informação ("câmaras de eco") antes de espalhar globalmente.
+* **Navegabilidade:** É um *Small World*? Se sim, é **Fácil** navegar (poucos saltos para chegar a qualquer lugar).
+
+**Passo 4.2: Compilação dos Gráficos (Checklist de Entrega)**
+1.  [ ] Plots das 3 Questões de Pesquisa (Fase 2.3).
+2.  [ ] Plot geral das distribuições por tamanho de grafo (Fase 2.4).
+3.  [ ] Plot comparativo: Distribuição de Grau Real vs. Sintéticos (Fase 3.3).
+
+---
+
+### 🏁 Resumo da Saída Esperada (Output do Agente)
+
+1.  **Relatório Parte 1:** Texto discutindo as 3 hipóteses com gráficos de suporte (ex: correlações encontradas).
+2.  **Relatório Parte 2:**
+    * Identidade do grafo real (nome e fonte).
+    * Veredito: É Small World, Livre de Escala ou Aleatório? (Com evidência visual).
+    * Top 3 Vértices + Justificativa.
+    * Respostas sobre Robustez, Difusão e Navegabilidade baseadas na topologia identificada.

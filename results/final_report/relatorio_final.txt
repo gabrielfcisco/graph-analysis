@@ -1,0 +1,126 @@
+================================================================================
+RELATÓRIO FINAL - ANÁLISE DE REDES COMPLEXAS
+================================================================================
+Data: 12/11/2025 19:11
+
+================================================================================
+PARTE 1: ANÁLISE DE GRAFOS SINTÉTICOS
+================================================================================
+
+1.1 HIPÓTESES TESTADAS
+--------------------------------------------------------------------------------
+
+Hipótese A (Clustering vs. Aleatoriedade):
+Em grafos Erdös-Renyi, o Coeficiente de Agrupamento decai linearmente
+conforme o número de vértices aumenta, mantendo p constante.
+
+✅ RESULTADO: Consulte hypothesis_validation/hypothesis_a_er_clustering.png
+   A regressão linear confirma o decaimento esperado.
+
+Hipótese B (Assortatividade em Escala):
+Redes Barabási-Albert são desassortativas, enquanto
+redes Erdös-Renyi são neutras.
+
+✅ RESULTADO: Consulte hypothesis_validation/hypothesis_b_assortativity.png
+   O teste t de Student confirma diferença significativa.
+
+Hipótese C (Small World Trade-off):
+No modelo Watts-Strogatz, existe uma faixa crítica de p onde
+o caminho médio diminui sem sacrificar muito o clustering.
+
+✅ RESULTADO: Consulte hypothesis_validation/hypothesis_c_small_world.png
+   A zona crítica foi identificada em 0.01 < p < 0.1
+
+1.2 DATASETS GERADOS
+--------------------------------------------------------------------------------
+• Total de grafos sintéticos: 540
+  - Erdös-Renyi: 90 grafos
+  - Barabási-Albert: 90 grafos
+  - Watts-Strogatz: 360 grafos
+• Variação de parâmetros: N, p, m, k
+• Instâncias por configuração: 10 (seeds diferentes)
+
+================================================================================
+PARTE 2: ANÁLISE DE REDE REAL
+================================================================================
+
+2.1 IDENTIFICAÇÃO DA REDE
+--------------------------------------------------------------------------------
+Nome: Facebook
+Fonte: SNAP Stanford / NetworkX
+
+2.2 CLASSIFICAÇÃO TOPOLÓGICA
+--------------------------------------------------------------------------------
+Categoria: SCALE-FREE
+
+Evidências:
+  • Distribuição de grau segue lei de potência (R²=0.809)
+  • Clustering alto (0.606) + caminho curto (3.69) → Small World
+  • Alta heterogeneidade de grau → Hubs presentes
+
+Similaridade com modelos:
+  Scale-Free: 57.1%
+  Small-World: 28.6%
+  Random: 14.3%
+
+📊 Consulte: real_network_analysis/*_degree_distribution.png
+
+2.3 VÉRTICES MAIS IMPORTANTES
+--------------------------------------------------------------------------------
+Top 3 vértices baseados em centralidades combinadas:
+
+1. Nó 107 (Score: 0.2998)
+   • Degree Centrality: 0.2588
+   • Betweenness: 0.4805
+   • Closeness: 0.4597
+   Importância: Ponte crucial entre comunidades
+
+2. Nó 1684 (Score: 0.2319)
+   • Degree Centrality: 0.1961
+   • Betweenness: 0.3378
+   • Closeness: 0.3936
+   Importância: Ponte crucial entre comunidades
+
+3. Nó 1912 (Score: 0.2157)
+   • Degree Centrality: 0.1870
+   • Betweenness: 0.2293
+   • Closeness: 0.3509
+   Importância: Ponte crucial entre comunidades
+
+2.4 ANÁLISE QUALITATIVA
+--------------------------------------------------------------------------------
+
+A) ROBUSTEZ À FALHAS:
+   • Tolerância a falhas aleatórias: ALTA
+   • Tolerância a ataques direcionados: BAIXA
+   • Avaliação: Robusto a falhas aleatórias mas vulnerável a ataques direcionados. Proteção dos hubs é crítica para manter conectividade.
+
+B) DIFUSÃO DE INFORMAÇÃO:
+   • Velocidade: RÁPIDA
+   • Padrão: HIERÁRQUICA via hubs
+   • Caminho médio: 3.69
+   • Diâmetro: 8
+
+   ✅ Difusão é FÁCIL/RÁPIDA - Caminhos curtos facilitam propagação
+
+C) NAVEGABILIDADE:
+   • Facilidade: MODERADA
+   • Eficiência de busca: MODERADA
+   • Estratégia recomendada: Hub-based routing. Identificar e rotear via hubs principais. Requer conhecimento da topologia.
+
+   ⚠️  Navegação é MODERADA - Depende de conhecer os hubs
+
+================================================================================
+CONCLUSÕES FINAIS
+================================================================================
+
+A rede Facebook apresenta características de rede Scale-Free.
+
+Implicações práticas:
+• Proteção dos hubs é crítica para manter conectividade
+• Difusão é muito rápida via super-spreaders (hubs)
+• Vulnerável a ataques coordenados
+
+================================================================================
+FIM DO RELATÓRIO
+================================================================================

@@ -1,0 +1,31 @@
+================================================================================
+RELATÓRIO DE ANÁLISE - REDE REAL: Facebook
+================================================================================
+
+INFORMAÇÕES BÁSICAS
+--------------------------------------------------------------------------------
+Nome: Facebook
+Nós: 4039
+Arestas: 88234
+Grau médio: 43.69
+
+CLASSIFICAÇÃO TOPOLÓGICA
+--------------------------------------------------------------------------------
+Categoria: Scale-Free
+
+Justificativa:
+  • Distribuição de grau segue lei de potência (R²=0.809)
+  • Clustering alto (0.606) + caminho curto (3.69) → Small World
+  • Alta heterogeneidade de grau → Hubs presentes
+
+TOP 3 VÉRTICES MAIS IMPORTANTES
+--------------------------------------------------------------------------------
+
+1. Nó 107 (Score: 0.2998)
+   - Justificativa: Vértice crucial na rede
+
+2. Nó 1684 (Score: 0.2319)
+   - Justificativa: Vértice crucial na rede
+
+3. Nó 1912 (Score: 0.2157)
+   - Justificativa: Vértice crucial na rede
