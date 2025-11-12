@@ -1,0 +1,163 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environment
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# PyCharm
+.idea/
+
+# VS Code
+.vscode/
+*.code-workspace
+
+# Jupyter Notebook
+.ipynb_checkpoints
+*.ipynb
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Thumbnails
+Thumbs.db
+
+# Data files (large datasets)
+*.csv
+*.json
+*.pkl
+*.pickle
+*.h5
+*.hdf5
+
+# Exceto os resultados principais
+!results/**/*.csv
+!results/**/*.json
+!results/**/*.pkl
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+
+# Network data files (podem ser grandes)
+data/real_networks/*.txt
+data/real_networks/*.dat
+data/real_networks/*.edges
+
+# Exceto os que são essenciais
+!data/real_networks/facebook_combined.txt
+!data/real_networks/karate.edgelist
+
+# Plots temporários (manter apenas os finais)
+*_temp.png
+*_draft.png
+scratch_*.png
+
+# PDFs temporários
+*_temp.pdf
+*_draft.pdf
+
+# Backup files
+*.bak
+*.backup
+
+# OS generated files
+.directory
+
+# pytest
+.pytest_cache/
+.tox/
+.coverage
+.coverage.*
+htmlcov/
+.cache
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Environments
+.env
+.env.local
+
+# Large result files (opcional - descomente se quiser ignorar)
+# results/synthetic_datasets/*.csv
+# results/synthetic_datasets/*.json
+# results/synthetic_datasets/*.pkl
+
+# Compiled outputs
+*.pyc
+*.pyo
+*.pyd
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+
+# Profiling
+*.prof
+
+# Shell scripts temporários
+organize_project.sh
+cleanup.sh
+temp_*.sh
