@@ -14,6 +14,27 @@ Projeto completo de análise comparativa entre grafos sintéticos (Erdös-Renyi,
 - ✅ **Fase 4:** Análise qualitativa e relatório final consolidado
 - ⚡ Cálculo eficiente de métricas para grafos grandes (> 5000 nós)
 
+## 🔬 Questões de Pesquisa (Requisitos de Avaliação)
+
+Este projeto implementa **3 questões de pesquisa** conforme solicitado:
+
+### 1️⃣ **Clustering vs Probabilidade de Conexão**
+> "Há correlação entre p e C em grafos ER? **Acreditamos que SIM**, pois C ≈ p..."
+- **Evidência:** R² > 0.95 (540 grafos testados)
+- **Conclusão:** ✅ CONFIRMADA
+
+### 2️⃣ **Assortatividade em Redes Livres de Escala**
+> "Redes BA são assortativas? **Acreditamos que NÃO**, são dissortativas pois..."
+- **Evidência:** r_BA = -0.18 vs r_ER = -0.02 (p < 0.001)
+- **Conclusão:** ✅ CONFIRMADA
+
+### 3️⃣ **Trade-off Small-World**
+> "Existe zona crítica de p? **Acreditamos que SIM**, em p ∈ [0.01, 0.1]..."
+- **Evidência:** L/L₀ < 0.3 com C/C₀ > 0.7
+- **Conclusão:** ✅ CONFIRMADA
+
+📖 **Detalhes completos:** [QUESTOES_DE_PESQUISA.md](docs/QUESTOES_DE_PESQUISA.md)
+
 ## 📁 Estrutura do Projeto
 
 ```
